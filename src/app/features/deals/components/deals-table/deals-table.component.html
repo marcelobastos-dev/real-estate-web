@@ -1,0 +1,87 @@
+<div class="card overflow-hidden">
+  @if (rows().length === 0) {
+    <div class="p-8 text-center">
+      @if (totalCount() === 0) {
+        <p class="text-gray-600">No deals available yet.</p>
+      } @else if (hasActiveFilters()) {
+        <p class="text-gray-600">No deals match your current filters.</p>
+      } @else {
+        <p class="text-gray-600">No deals to display.</p>
+      }
+    </div>
+  } @else {
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <caption class="sr-only">
+          List of real estate deals with name, address, purchase price, NOI, and
+          cap rate information
+        </caption>
+        <thead class="bg-gray-50 border-b border-gray-200">
+          <tr>
+            <th
+              class="px-6 py-3 text-left text-sm font-semibold text-gray-900"
+              scope="col"
+            >
+              Deal Name
+            </th>
+            <th
+              class="px-6 py-3 text-left text-sm font-semibold text-gray-900"
+              scope="col"
+            >
+              Address
+            </th>
+            <th
+              class="px-6 py-3 text-right text-sm font-semibold text-gray-900"
+              scope="col"
+            >
+              Purchase Price
+            </th>
+            <th
+              class="px-6 py-3 text-right text-sm font-semibold text-gray-900"
+              scope="col"
+            >
+              NOI
+            </th>
+            <th
+              class="px-6 py-3 text-right text-sm font-semibold text-gray-900"
+              scope="col"
+            >
+              Cap Rate
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          @for (row of rows(); track row.id) {
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 text-sm text-gray-900">
+                @if (nameSearch()) {
+                  @for (segment of row.nameSegments; track $index) {
+                    @if (segment.isMatch) {
+                      <mark>{{ segment.text }}</mark>
+                    } @else {
+                      <span>{{ segment.text }}</span>
+                    }
+                  }
+                } @else {
+                  <span>{{ row.name }}</span>
+                }
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-600">{{ row.address }}</td>
+              <td class="px-6 py-4 text-right text-sm font-mono text-gray-900">
+                {{ row.purchasePriceText }}
+              </td>
+              <td class="px-6 py-4 text-right text-sm font-mono text-gray-900">
+                {{ row.noiText }}
+              </td>
+              <td class="px-6 py-4 text-right text-sm font-semibold">
+                <span [class]="row.capRateClass">
+                  {{ row.capRateText }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

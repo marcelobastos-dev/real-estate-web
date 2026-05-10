@@ -1,0 +1,113 @@
+<div class="card p-6 mb-8">
+  <h3 class="mb-4 text-lg font-semibold text-gray-900">Add New Deal</h3>
+
+  <form [formGroup]="addDealForm" (ngSubmit)="onSubmit()" class="space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label for="deal-name" class="form-label">Deal Name</label>
+        <input
+          id="deal-name"
+          type="text"
+          formControlName="name"
+          class="form-input"
+          placeholder="e.g., Downtown Office Complex"
+          [attr.aria-invalid]="controls.name.touched && !!nameError()"
+          [attr.aria-describedby]="
+            controls.name.touched && nameError() ? 'deal-name-error' : null
+          "
+        />
+        @if (nameError(); as nameErrorMessage) {
+          <p id="deal-name-error" class="mt-1 text-sm text-red-600">
+            {{ nameErrorMessage }}
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="purchase-price" class="form-label">
+          Purchase Price ($)
+        </label>
+        <input
+          id="purchase-price"
+          type="number"
+          formControlName="purchasePrice"
+          class="form-input"
+          placeholder="e.g., 5000000"
+          [attr.aria-invalid]="
+            controls.purchasePrice.touched && !!purchasePriceError()
+          "
+          [attr.aria-describedby]="
+            controls.purchasePrice.touched && purchasePriceError()
+              ? 'purchase-price-error'
+              : null
+          "
+        />
+        @if (purchasePriceError(); as purchasePriceErrorMessage) {
+          <p id="purchase-price-error" class="mt-1 text-sm text-red-600">
+            {{ purchasePriceErrorMessage }}
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="address" class="form-label">Address</label>
+        <input
+          id="address"
+          type="text"
+          formControlName="address"
+          class="form-input"
+          placeholder="e.g., 123 Main St, Downtown"
+          [attr.aria-invalid]="controls.address.touched && !!addressError()"
+          [attr.aria-describedby]="
+            controls.address.touched && addressError() ? 'address-error' : null
+          "
+        />
+        @if (addressError(); as addressErrorMessage) {
+          <p id="address-error" class="mt-1 text-sm text-red-600">
+            {{ addressErrorMessage }}
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="noi" class="form-label">NOI ($)</label>
+        <input
+          id="noi"
+          type="number"
+          formControlName="noi"
+          class="form-input"
+          placeholder="e.g., 350000"
+          [attr.aria-invalid]="controls.noi.touched && !!noiError()"
+          [attr.aria-describedby]="
+            controls.noi.touched && noiError() ? 'noi-error' : null
+          "
+        />
+        @if (noiError(); as noiErrorMessage) {
+          <p id="noi-error" class="mt-1 text-sm text-red-600">
+            {{ noiErrorMessage }}
+          </p>
+        }
+      </div>
+    </div>
+
+    <div
+      class="p-3 text-sm bg-blue-50 border border-blue-200 rounded"
+      aria-live="polite"
+    >
+      <p class="text-gray-700">
+        <span class="font-semibold">Cap Rate Preview:</span>
+        <span class="ml-2 font-mono">{{ formattedCapRatePreview() }}</span>
+      </p>
+      <p class="mt-1 text-xs text-gray-600">
+        Realistic cap rates typically range from <strong>5% to 12%</strong>
+      </p>
+    </div>
+
+    <div class="flex gap-3 justify-end">
+      <button type="button" (click)="onCancel()" class="btn-secondary">
+        Cancel
+      </button>
+      <button type="submit" class="btn-primary">Add Deal</button>
+    </div>
+  </form>
+</div>

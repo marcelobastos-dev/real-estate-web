@@ -1,0 +1,48 @@
+<div class="card p-6 mb-6">
+  <h3 class="mb-4 text-lg font-semibold text-gray-900">Filters</h3>
+
+  <form [formGroup]="filterForm">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label for="name-search" class="form-label">Search by Name</label>
+        <input
+          id="name-search"
+          type="text"
+          class="form-input"
+          placeholder="e.g., Office"
+          formControlName="nameSearch"
+        />
+      </div>
+
+      <div>
+        <label for="price-comparator" class="form-label">Price Filter</label>
+        <select
+          id="price-comparator"
+          class="form-input"
+          formControlName="priceComparator"
+        >
+          <option value="any">Any Price</option>
+          <option value="greaterThan">Greater Than</option>
+          <option value="lessThan">Less Than</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="price-value" class="form-label">Amount ($)</label>
+        <input
+          id="price-value"
+          type="number"
+          min="0"
+          class="form-input"
+          placeholder="e.g., 5000000"
+          formControlName="priceValue"
+        />
+      </div>
+    </div>
+  </form>
+
+  <p class="mt-4 text-sm text-gray-600" aria-live="polite">
+    Showing <strong>{{ filteredCount() }}</strong> of
+    <strong>{{ totalCount() }}</strong> deals
+  </p>
+</div>

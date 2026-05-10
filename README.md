@@ -1,27 +1,71 @@
-# RealEstateWeb
+# Real Estate Manager
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Angular 17 take-home project for managing real estate deals.
 
-## Development server
+## Quick Start
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Node.js 18+
+- npm 9+
 
-## Code scaffolding
+```bash
+npm install
+npm start
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+App runs at http://localhost:4200.
 
-## Build
+## Demo Credentials
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- Username: `demo`
+- Password: `safe123`
 
-## Running unit tests
+## What Is Implemented
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- Login screen with reactive form validation
+- Route protection with an auth guard
+- Deals list with seeded in-memory data
+- Add deal form (name, purchase price, address, NOI)
+- Auto-calculated cap rate
+- Filtering by:
+  - deal name (case-insensitive)
+  - purchase price (greater than / less than)
 
-## Running end-to-end tests
+## Technical Choices
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+- Angular 17 standalone components
+- Signals + computed state
+- Reactive forms
+- Lazy-loaded feature routes
+- Tailwind for styling
+- Jest + Testing Library for unit/component tests
 
-## Further help
+## Project Structure
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```text
+src/app/
+  core/
+    auth.guard.ts
+  features/
+    auth/
+      auth.service.ts
+      login/
+    deals/
+      components/
+      deal.model.ts
+      deal.utils.ts
+      deals.component.ts
+      deals.service.ts
+  app.routes.ts
+```
+
+## Scripts (main)
+
+```bash
+npm start      # dev server
+npm run build  # production build
+npm test       # jest tests
+```
+
+## Scope Notes
+
+This project intentionally keeps auth and deals data in memory and does not include backend persistence. The focus is Angular implementation quality within take-home challenge constraints.

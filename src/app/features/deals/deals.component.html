@@ -1,0 +1,31 @@
+<div class="min-h-screen bg-gray-50">
+  <app-deals-header
+    [username]="currentUser()?.username ?? null"
+    [isShowingAddForm]="isShowingAddForm()"
+    (toggleAddForm)="onToggleAddForm()"
+    (logout)="onLogout()"
+  />
+
+  <main class="max-w-7xl mx-auto px-4 pb-8">
+    @if (isShowingAddForm()) {
+      <app-add-deal-form
+        (submitDeal)="onAddDeal($event)"
+        (cancel)="onCancelAddDeal()"
+      />
+    }
+
+    <app-deals-filters
+      [initialFilters]="filters()"
+      [filteredCount]="filteredDeals().length"
+      [totalCount]="deals().length"
+      (filtersChange)="onFiltersChange($event)"
+    />
+
+    <app-deals-table
+      [deals]="filteredDeals()"
+      [nameSearch]="filters().nameSearch"
+      [totalCount]="deals().length"
+      [hasActiveFilters]="hasActiveFilters()"
+    />
+  </main>
+</div>
